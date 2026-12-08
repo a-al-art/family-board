@@ -1,0 +1,15 @@
+{
+  "name": "family-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/api.js",
+    "gateway": "node gateway/server.js",
+    "test": "node --test tests/integration.test.js"
+  },
+  "dependencies": { "graphql": "^16.11.0", "mongodb": "^6.19.0" },
+  "devDependencies": { "@types/node": "^22.15.0", "typescript": "~5.9.2" }
+}

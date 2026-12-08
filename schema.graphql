@@ -1,0 +1,12 @@
+enum Status { OPEN DONE }
+type Member { id: ID!, name: String! }
+type Task { id: ID!, title: String!, assigneeId: ID!, due: String!, status: Status!, version: Int! }
+type Board { members: [Member!]!, tasks: [Task!]! }
+type Query { board: Board! }
+type Mutation {
+  addMember(name: String!): Member!
+  createTask(title: String!, assigneeId: ID!, due: String!): Task!
+  reassign(id: ID!, version: Int!, assigneeId: ID!): Task!
+  complete(id: ID!, version: Int!): Task!
+  archive(id: ID!, version: Int!): Boolean!
+}

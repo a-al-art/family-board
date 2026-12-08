@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:8.0
+    volumes:
+      - board-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: { context: ., target: api }
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    depends_on:
+      mongo: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  gateway:
+    build: { context: ., target: gateway }
+    environment: { API_URL: "http://api:4000" }
+    ports: ["127.0.0.1:${BOARD_PORT:-8080}:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+  tests:
+    profiles: [test]
+    build: { context: ., target: tests }
+    environment: { MONGO_URL: "mongodb://mongo:27017" }
+    depends_on:
+      mongo: { condition: service_healthy }
+volumes:
+  board-data:
+

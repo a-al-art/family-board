@@ -1,0 +1,24 @@
+name: Check family board
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up --build --wait -d
+      - name: Probe public entry point
+        run: |
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/health
+          curl -fsS http://127.0.0.1:8080/ | grep 'Домашние дела'
+      - name: Integration checks
+        run: docker compose --profile test run --build --rm tests
+      - name: Logs
+        if: failure()
+        run: docker compose logs
+      - name: Stop temporary stack
+        if: always()
+        run: docker compose down -v
+

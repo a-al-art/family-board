@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашние дела</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body><main><header><div><h1>Домашние дела</h1><p id="summary">Загрузка семейной доски…</p></div><button id="refresh" class="quiet">Обновить</button></header>
+<p id="message" role="status" hidden></p>
+<div class="layout"><section><div class="section-head"><h2>Поручения</h2><label>Исполнитель<select id="filter"><option value="">Все участники</option></select></label></div>
+<div class="tabs" aria-label="Статус"><button id="open" aria-pressed="true">В работе</button><button id="done" aria-pressed="false">Выполнены</button></div><div id="list"></div></section>
+<aside><section><h2>Новое поручение</h2><form id="create"><label>Что сделать<input name="title" maxlength="100" required placeholder="Например, полить цветы"></label>
+<label>Кому поручить<select name="assigneeId" required></select></label><label>Срок<input type="date" name="due" required></label><button>Добавить поручение</button></form></section>
+<section><h2>Участники семьи</h2><p id="people"></p><form id="member"><label>Имя<input name="name" maxlength="32" required></label><button class="quiet">Добавить участника</button></form></section></aside></div>
+</main></body></html>
